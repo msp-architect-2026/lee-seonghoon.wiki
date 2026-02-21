@@ -25,7 +25,7 @@ Markdown
 | `file` | File (Binary) | Y | 사용자가 촬영/업로드한 얼굴 이미지 (jpeg, png) |
 
 **Response (Success: 200 OK)**
-```json
+json
 {
   "status": "success",
   "data": {
