@@ -1,14 +1,106 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h2 data-path-to-node="4" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">1. 화면 구성 (UI/UX Screen Flow)</h2><p data-path-to-node="5" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">사용자의 주요 동선에 따른 화면 구성(View) 정의입니다.</p>
-화면명 (Page) | 주요 UI 컴포넌트 | 상태 및 액션 (Actions)
--- | -- | --
-Home (메인) | 서비스 로고 및 타이틀서비스 소개 텍스트[시작하기] 버튼 | onClick: 카메라/사진 업로드 화면으로 라우팅
-Camera (촬영) | WebRTC 기반 웹캠 스트림 뷰어얼굴 위치 가이드라인 (타원형 오버레이)[촬영하기] 버튼 | onCapture: 현재 프레임 Canvas 캡처onError: 카메라 권한 거부 시 안내 토스트
-Preview (미리보기) | 캡처된 정지 이미지 뷰어[다시 찍기] 버튼[분석 요청] 버튼 | onRetake: Camera 화면으로 복귀onSubmit: 백엔드 API로 이미지 전송 및 Loading 화면 전환
-Loading (대기) | 로딩 스피너 (Lottie 애니메이션 등)"AI가 분석 중입니다..." 텍스트 | 백엔드 API 응답 대기 상태
-Result (결과) | 원본/보정 이미지 (썸네일)판정된 퍼스널 컬러 (예: "여름 쿨톤")Best / Worst 컬러 칩 팔레트 (동적 렌더링)[다시 검사하기] 버튼 | 백엔드 응답 JSON 데이터를 상태로 받아 UI 렌더링onClick: 상태 초기화 후 Home으로 이동
+# 📖 Project Wiki: AI 퍼스널 컬러 진단 앱
 
-<ul data-path-to-node="21" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="21,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="21,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">관계:</b> Users (1) : (N) AnalysisResults</p></li></ul><hr data-path-to-node="22" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><h2 data-path-to-node="23" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">4. 인프라 아키텍처 (Infra Architecture)</h2><p data-path-to-node="24" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">GitOps 기반의 CI/CD 파이프라인 및 Kubernetes 배포 환경 구조입니다.</p><ul data-path-to-node="25" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Source Control (GitLab):</b> 애플리케이션 코드(FE/BE) 및 인프라 매니페스트(YAML) 관리.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">CI Pipeline (GitLab CI):</b></p><ul data-path-to-node="25,1,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,1,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">코드 푸시 감지 -&gt; Docker 이미지 빌드 (<code data-path-to-node="25,1,1,0,0" data-index-in-node="27" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">docker build</code>) -&gt; GitLab Container Registry에 푸시.</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">CD Pipeline (ArgoCD):</b></p><ul data-path-to-node="25,2,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,2,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><code data-path-to-node="25,2,1,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">infra/</code> 레포지토리의 YAML 파일(Deployment, Service 등) 변경을 감지하여 Kubernetes 클러스터에 자동 동기화(Pull 방식).</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,3,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,3,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Kubernetes Cluster:</b></p><ul data-path-to-node="25,3,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,3,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,3,1,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Ingress:</b> 외부 트래픽을 도메인/경로에 따라 FE/BE 파드로 라우팅.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,3,1,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,3,1,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">FE Pods (Next.js):</b> 클라이언트 정적 파일 서빙 및 SSR.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,3,1,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,3,1,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">BE Pods (FastAPI):</b> API 트래픽 처리. 내부에서 AI 모델 연산 수행.</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="25,4,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="25,4,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Storage:</b> S3 또는 K8s 내부에 배포된 MinIO 파드를 활용해 이미지 정적 파일 저장.</p></li></ul><hr data-path-to-node="26" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><h2 data-path-to-node="27" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">5. 애플리케이션 아키텍처 (Application Architecture)</h2><p data-path-to-node="28" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">시스템 내부의 모듈 간 통신 및 데이터 흐름입니다.</p><ol start="1" data-path-to-node="29" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Client Layer (Next.js + WebRTC):</b></p><ul data-path-to-node="29,0,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,0,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">사용자 인터페이스 제공 및 디바이스(카메라) 제어.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,0,1,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">수집된 이미지를 폼 데이터로 변환하여 API Gateway로 전송.</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">API Gateway &amp; Controller (FastAPI):</b></p><ul data-path-to-node="29,1,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,1,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">프론트엔드의 RESTful API 요청 수신 및 응답 반환.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,1,1,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">데이터 유효성 검증(Pydantic) 및 스토리지(S3)와 통신.</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">AI Analysis Engine (Core Logic):</b></p><ul data-path-to-node="29,2,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,2,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,2,1,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Pre-processor:</b> OpenCV (밝기/색상 보정), MediaPipe (Face Mesh 추출).</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,2,1,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,2,1,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Inference:</b> Kaggle에서 로드한 모델 가중치(Weights)를 기반으로 특징점 데이터를 입력받아 사계절 라벨링(Spring/Summer/Fall/Winter) 추론.</p></li></ul></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,3,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,3,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Data Source &amp; Storage Layer:</b></p><ul data-path-to-node="29,3,1" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,3,1,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,3,1,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Kaggle API:</b> 서버 초기화 시 데이터셋 및 가중치 파일을 캐싱.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="29,3,1,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="29,3,1,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Object Storage (S3):</b> 원본 이미지 보관 및 클라이언트에 이미지 URL 제공.</p></li></ul></li></ol></body></html><!--EndFragment-->
-</body>
-</html>
+## 1. 화면 구성 (UI/UX Screen Flow)
+
+| 화면명 (Page) | 주요 UI 컴포넌트 | 상태 및 액션 (Actions) |
+| :--- | :--- | :--- |
+| **Home (메인)** | 서비스 로고, 소개 텍스트, [시작하기] 버튼 | `onClick`: 카메라/업로드 화면으로 라우팅 |
+| **Camera (촬영)** | 웹캠 스트림 뷰어, 타원형 가이드라인, [촬영] 버튼 | `onCapture`: 현재 프레임 Canvas 캡처<br>`onError`: 카메라 권한 거부 시 안내 토스트 |
+| **Preview (미리보기)**| 캡처된 정지 이미지, [다시 찍기], [분석 요청] 버튼 | `onRetake`: Camera 화면으로 복귀<br>`onSubmit`: API 전송 및 Loading 전환 |
+| **Loading (대기)** | 로딩 스피너, "AI가 분석 중입니다..." 텍스트 | 백엔드 API 응답 대기 상태 |
+| **Result (결과)** | 원본 썸네일, 퍼스널 컬러 결과, 베스트/워스트 컬러 칩 | 백엔드 응답 JSON 데이터로 동적 렌더링<br>`onClick`: 상태 초기화 후 Home 이동 |
+
+---
+
+## 2. API 명세서 (API Specification)
+
+### [POST] `/api/v1/analyze` - 퍼스널 컬러 진단 요청
+* **Description:** 업로드된 이미지를 전처리하고 AI 모델을 통해 퍼스널 컬러를 분석합니다.
+* **Content-Type:** `multipart/form-data`
+
+**Request Body**
+| 파라미터명 | 타입 | 필수여부 | 설명 |
+| :--- | :--- | :--- | :--- |
+| `file` | File (Binary) | Y | 사용자가 촬영/업로드한 얼굴 이미지 (jpeg, png) |
+
+**Response (Success: 200 OK)**
+```json
+{
+  "status": "success",
+  "data": {
+    "image_url": "[https://s3.ap-northeast-2.amazonaws.com/.../uuid.jpg](https://s3.ap-northeast-2.amazonaws.com/.../uuid.jpg)",
+    "season": "Summer Cool",
+    "description": "여름 쿨톤은 맑고 시원한 파스텔 톤이 잘 어울립니다.",
+    "best_colors": ["#FFB6C1", "#87CEFA", "#E6E6FA", "#98FB98"],
+    "worst_colors": ["#8B4513", "#D2691E", "#FF8C00"]
+  }
+}
+
+Response (Error: 400 Bad Request)
+{
+  "status": "error",
+  "message": "얼굴을 인식할 수 없습니다. 밝은 곳에서 다시 촬영해주세요."
+}
+
+3. ERD (Entity Relationship Diagram)
+erDiagram
+    Users ||--o{ AnalysisResults : "generates"
+    Users {
+        uuid id PK
+        string session_id
+        timestamp created_at
+    }
+    AnalysisResults {
+        uuid id PK
+        uuid user_id FK
+        string original_image_url "S3 Link"
+        string detected_season
+        json best_colors
+        timestamp created_at
+    }
+
+4. 인프라 아키텍처 (Infra Architecture)
+graph TD
+    Dev[Developer] -->|Push Code/Manifest| Repo[GitLab Repository]
+    Repo -->|Trigger CI| Pipeline[GitLab CI - Build & Push]
+    Pipeline --> Registry[Container Registry]
+    
+    Argo[ArgoCD] -->|Watch & Pull| Repo
+    Argo -->|Sync/Deploy| K8s[Kubernetes Cluster]
+    
+    subgraph Kubernetes
+        Ingress[Ingress Controller]
+        Ingress --> FE[FE Pods: Next.js]
+        Ingress --> BE[BE Pods: FastAPI]
+    end
+    
+    BE --> S3[(AWS S3 / MinIO Storage)]
+
+5. 애플리케이션 아키텍처 (Application Architecture)
+flowchart LR
+    subgraph Client [1. Client Layer]
+        UI[Next.js UI]
+        Cam[WebRTC Camera]
+    end
+    
+    subgraph Gateway [2. API Gateway]
+        API[FastAPI App]
+    end
+    
+    subgraph Engine [3. AI Engine]
+        Pre[OpenCV & MediaPipe]
+        Model[Kaggle Fine-Tuned Model]
+    end
+    
+    subgraph External [4. Data & Storage]
+        S3[(Storage)]
+        Kaggle[(Kaggle API)]
+    end
+
+    Cam -- "1. Upload Image (FormData)" --> API
+    API -- "2. Save Image" --> S3
+    API -- "3. Pass Image" --> Pre
+    Pre -- "4. Extract Landmarks" --> Model
+    Kaggle -. "Init Weights" .-> Model
+    Model -- "5. Return Colors" --> API
+    API -- "6. Return JSON" --> UI
