@@ -1,3 +1,4 @@
+Markdown
 # 📖 Project Wiki: AI 퍼스널 컬러 진단 앱
 
 ## 1. 화면 구성 (UI/UX Screen Flow)
@@ -35,14 +36,15 @@
     "worst_colors": ["#8B4513", "#D2691E", "#FF8C00"]
   }
 }
-
 Response (Error: 400 Bad Request)
+
+JSON
 {
   "status": "error",
   "message": "얼굴을 인식할 수 없습니다. 밝은 곳에서 다시 촬영해주세요."
 }
-
 3. ERD (Entity Relationship Diagram)
+코드 스니펫
 erDiagram
     Users ||--o{ AnalysisResults : "generates"
     Users {
@@ -58,8 +60,8 @@ erDiagram
         json best_colors
         timestamp created_at
     }
-
 4. 인프라 아키텍처 (Infra Architecture)
+코드 스니펫
 graph TD
     Dev[Developer] -->|Push Code/Manifest| Repo[GitLab Repository]
     Repo -->|Trigger CI| Pipeline[GitLab CI - Build & Push]
@@ -75,8 +77,8 @@ graph TD
     end
     
     BE --> S3[(AWS S3 / MinIO Storage)]
-
 5. 애플리케이션 아키텍처 (Application Architecture)
+코드 스니펫
 flowchart LR
     subgraph Client [1. Client Layer]
         UI[Next.js UI]
