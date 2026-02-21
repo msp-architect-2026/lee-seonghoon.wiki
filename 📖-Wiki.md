@@ -47,7 +47,7 @@ Response (Error: 400 Bad Request)
 ```
 ---
 
-3. ERD (Entity Relationship Diagram)
+## 3. ERD (Entity Relationship Diagram)
 ```코드 스니펫
 erDiagram
     Users ||--o{ AnalysisResults : "generates"
@@ -67,7 +67,7 @@ erDiagram
 ```
 ---
 
-4. 인프라 아키텍처 (Infra Architecture)
+## 4. 인프라 아키텍처 (Infra Architecture)
 ```코드 스니펫
 graph TD
     Dev[Developer] -->|Push Code/Manifest| Repo[GitLab Repository]
@@ -87,7 +87,7 @@ graph TD
 ```
 ---
 
-5. 애플리케이션 아키텍처 (Application Architecture)
+## 5. 애플리케이션 아키텍처 (Application Architecture)
 ```코드 스니펫
 flowchart LR
     subgraph Client [1. Client Layer]
