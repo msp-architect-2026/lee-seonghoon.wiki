@@ -1,10 +1,10 @@
-## 🔄 6. CI/CD 파이프라인 구성 (GitOps Pipeline)
+## 🔄 CI/CD 파이프라인 구성 (GitOps Pipeline)
 
 개발자의 코드 병합부터 K8s 클러스터 배포까지의 전 과정은 **GitLab CI**와 **ArgoCD**를 통한 GitOps 방식으로 자동화되어, 무중단 배포(Zero-Downtime Deployment)를 실현합니다.
 
 
 
-### 6.1. Continuous Integration (GitLab CI)
+### Continuous Integration (GitLab CI)
 코드 푸시 시 자동으로 품질을 검증하고 컨테이너 이미지를 생성하는 과정입니다.
 
 * **Trigger:** 개발자가 `main` 또는 `release` 브랜치에 코드를 Merge 합니다.
@@ -13,7 +13,7 @@
 * **Push Registry:** 빌드된 이미지를 GitLab Container Registry (또는 하버, ECR)에 업로드합니다.
 * **Update Manifest:** 인프라를 관리하는 별도의 Git 저장소(Helm Chart 저장소)의 `values.yaml` 파일 내 Image Tag를 새로 빌드된 버전으로 자동 업데이트(Commit & Push) 합니다.
 
-### 6.2. Continuous Deployment (ArgoCD)
+### Continuous Deployment (ArgoCD)
 K8s 클러스터 내부에서 인프라 저장소의 상태를 감시하고 동기화하는 과정입니다.
 
 * **Detect Changes:** ArgoCD가 Helm Chart 저장소의 `values.yaml` 변경(Image Tag 업데이트)을 감지합니다.
@@ -22,14 +22,14 @@ K8s 클러스터 내부에서 인프라 저장소의 상태를 감시하고 동�
 
 ---
 
-## 🧪 7. 품질 보증 및 테스트 시나리오 (QA & Test Scenarios)
+## 🧪 품질 보증 및 테스트 시나리오 (QA & Test Scenarios)
 
 
 
 [Image of software testing methodology]
 
 
-### 7.1. 기능 테스트 시나리오 (Functional Testing)
+### 기능 테스트 시나리오 (Functional Testing)
 시스템의 핵심 비즈니스 로직과 데이터 파이프라인이 의도대로 작동하는지 검증합니다.
 
 #### A. 단위 테스트 (Unit Testing)
@@ -48,7 +48,7 @@ K8s 클러스터 내부에서 인프라 저장소의 상태를 감시하고 동�
 
 ---
 
-### 7.2. 성능 테스트 시나리오 (Performance Testing)
+### 성능 테스트 시나리오 (Performance Testing)
 AI 추론 서버의 특성상 병목 현상과 메모리 누수를 사전에 차단하기 위해 극한의 환경을 시뮬레이션합니다. (주요 도구: `JMeter`, `nGrinder`)
 
 | 테스트 유형 | 목적 및 조건 | 진행 방식 및 기대 결과 |
@@ -59,7 +59,7 @@ AI 추론 서버의 특성상 병목 현상과 메모리 누수를 사전에 차
 
 ---
 
-### 7.3. 취약점 점검 및 보안 시나리오 (Security & Vulnerability)
+### 취약점 점검 및 보안 시나리오 (Security & Vulnerability)
 클라우드 네이티브 환경과 프라이버시 중심 설계의 빈틈을 점검합니다.
 
 | 테스트 영역 | 점검 도구 | 점검 시나리오 및 조치 방안 |
