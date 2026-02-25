@@ -71,4 +71,7 @@ AI 추론 서버의 특성상 병목 현상과 메모리 누수를 사전에 차
 
 
 [API](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/API.md)
+
 [ERD](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/ERD.md)
+
+[USERFLOW](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/USER_FLOW.md)
