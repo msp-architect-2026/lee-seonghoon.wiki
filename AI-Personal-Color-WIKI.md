@@ -70,4 +70,5 @@ AI 추론 서버의 특성상 병목 현상과 메모리 누수를 사전에 차
 | **프라이버시<br>(Privacy)** | 수동/포렌식 검증 | - **시나리오:** 비정상 종료(OOM Kill 등) 발생 시 메모리 덤프 파일이나 컨테이너 임시 폴더(`.tmp`)에 사용자의 안면 이미지가 잔존하는지 강제 크래시를 발생시켜 확인.<br><br>- **조치:** 파드 재시작 시 임시 파일이 완벽히 휘발됨을 검증. |
 
 
-[API.md](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/API.md)
+[API](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/API.md)
+[ERD](https://github.com/msp-architect-2026/lee-seonghoon/blob/main/ERD.md)
