@@ -68,3 +68,6 @@ AI 추론 서버의 특성상 병목 현상과 메모리 누수를 사전에 차
 | **컨테이너 보안** | `Trivy` | - **시나리오:** Docker 빌드 완료 후 이미지 내 OS 패키지, Python 의존성 라이브러리(특히 OpenCV, ONNX Runtime 등)의 알려진 취약점(CVE) 스캔.<br><br>- **조치:** High/Critical 등급 발견 시 배포 차단. |
 | **동적 분석<br>(DAST)** | `OWASP ZAP` | - **시나리오 1 (Rate Limiting):** 악의적인 사용자가 초당 수백 장의 사진을 업로드하는 DoS 공격 시도. Nginx Ingress Controller에서 Rate Limit 설정이 작동하여 `429 Too Many Requests`를 반환하는지 확인.<br><br>- **시나리오 2 (문서 보안):** 운영(Prod) 환경에서 FastAPI의 `/docs` (Swagger UI) 엔드포인트가 외부로 노출되지 않고 차단되었는지 확인. |
 | **프라이버시<br>(Privacy)** | 수동/포렌식 검증 | - **시나리오:** 비정상 종료(OOM Kill 등) 발생 시 메모리 덤프 파일이나 컨테이너 임시 폴더(`.tmp`)에 사용자의 안면 이미지가 잔존하는지 강제 크래시를 발생시켜 확인.<br><br>- **조치:** 파드 재시작 시 임시 파일이 완벽히 휘발됨을 검증. |
+
+
+API.md
