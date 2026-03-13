@@ -53,8 +53,8 @@ Nginx Ingress (VM2)             ← 경로 분기
 | 페이지 | 내용 |
 |--------|------|
 | [[Project-Overview]] | 주제 선정 이유, 설계 철학, 기술 선택 근거 |
-| [[User-Flow]] | 유저가 앱을 여는 순간부터 결과 확인까지 |
-| [[ERD]] | 데이터베이스 구조 및 설계 결정 |
+| [User-Flow](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/USER_FLOW.md) | 유저가 앱을 여는 순간부터 결과 확인까지 |
+| [ERD](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/ERD.md) | 데이터베이스 구조 및 설계 결정 |
 
 ### 🏗️ 인프라
 | 페이지 | 내용 |
@@ -65,10 +65,10 @@ Nginx Ingress (VM2)             ← 경로 분기
 ### ⚙️ 개발
 | 페이지 | 내용 |
 |--------|------|
-| [[API-Spec]] | 전체 API 엔드포인트 명세 |
-| [[CI-CD-GitOps]] | GitLab CI + ArgoCD 파이프라인 구성 |
-| [[UI-Guide]] | 화면 구조, 컴포넌트, UX Writing 가이드 |
-| [[System-Spec]] | 기술 스택 선택 이유, 서비스별 구현 상세 |
+| [API-Spec](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/API_SPEC.md) | 전체 API 엔드포인트 명세 |
+| [CI-CD-GitOps](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/CI_CD_GitOps.md) | GitLab CI + ArgoCD 파이프라인 구성 |
+| [UI-Guide](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/UI_GUIDE.md) | 화면 구조, 컴포넌트, UX Writing 가이드 |
+| [System-Spec](https://github.com/msp-architect-2026/lee-seonghoon/blob/sub/System-SPEC.md) | 기술 스택 선택 이유, 서비스별 구현 상세 |
 
 ### 🔍 운영 & 트러블슈팅
 | 페이지 | 내용 |
